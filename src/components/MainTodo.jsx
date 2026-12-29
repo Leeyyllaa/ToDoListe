@@ -1,7 +1,9 @@
 import { useState } from "react";
 import CategoryList from "./CategoryList";
 import FilterButtons from "./FilterButtons";
+import ResetListButton from "./ResetListButton";
 import TodoList from "./TodoList";
+import UndoToast from "./UndoToast";
 
 const VIEWS = [
   { id: "categories", label: "Kategorien" },
@@ -47,10 +49,13 @@ export default function MainTodo() {
             <>
               <FilterButtons />
               <TodoList />
+              <ResetListButton />
             </>
           )}
         </div>
       </div>
+
+      <UndoToast />
     </div>
   );
 }

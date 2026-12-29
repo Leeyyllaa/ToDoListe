@@ -21,16 +21,18 @@ No test framework is set up.
 
 **Views**: `MainTodo` switches between two views of the same items, where a checkbox means different things:
 
-- "Kategorien" (`CategoryList` > `CategorySection` > `CategoryItem`) shows every item. Checked means it is on the shopping list (`onList`). Adding, editing and permanent deletion happen only here.
-- "Einkaufsliste" (`FilterButtons`, `TodoList` > `TodoItem`) shows only items with `onList`. Checked means bought (`status`).
+- "Kategorien" (`CategoryList` > `CategorySection` > `CategoryItem`) shows every item. Checked means it is on the shopping list (`onList`). Adding, editing and permanent deletion happen only here; deletion asks for confirmation in `ConfirmDialog`, a native modal `<dialog>`.
+- "Einkaufsliste" (`FilterButtons`, `TodoList` > `TodoItem`, `ResetListButton`) shows only items with `onList`. Checked means bought (`status`). The × button and "Liste zurücksetzen" (all items, whatever the filter) only take items off the list; they stay in their categories.
 
 **Data**: an item is `{ id, name, category, onList, status, addedAt }`.
 
 - `category` is an id from `src/categories.js`. The ids are stored, so rename only the labels.
-- `addedAt` is when the item last came onto the list, in milliseconds, or `null` for entries that predate the field. Nothing displays or sorts by it yet.
+- `addedAt` is when the item last came onto the list, in milliseconds, or `null` if unknown (entries that predate the field) or never (untouched starter items).
 - `setOnList` always resets `status` to `false`; putting an item on the list also updates `addedAt`.
-- The context provides `todos` (all items) and `listTodos` (on the list and matching `filter`: `"all" | "active" | "completed"`).
+- `resetList` works without confirmation; `UndoToast` offers to undo it for 6 seconds, in both views. `undoReset` restores only the list fields of the affected items and skips those put on the list again since (recognised by a changed `addedAt`), so changes made in between survive. The undo data is not saved.
+- The context provides `todos` (all items) and `listTodos` (on the list and matching `filter`: `"all" | "active" | "completed"`; newest `addedAt` first, `null` last).
 - Items are saved to `localStorage` under the key `todos` on every change (keep this key, or existing users lose their entries). `migrateTodo` upgrades older entries on load, so extend it when the item shape changes. View and filter are not saved.
+- Starter items from `src/starterItems.js` are added once, skipping names that already exist in any category (case-insensitive). The `localStorage` flag `starterItemsAdded` then keeps deleted ones from returning, so items added to that file later do not reach existing users.
 
 **PWA**: `vite-plugin-pwa` generates the service worker and manifest from `vite.config.js`; `main.jsx` registers it through `virtual:pwa-register` with auto-update. With `devOptions.enabled`, the service worker also runs in development, so stale content in the browser may come from its cache.
 
