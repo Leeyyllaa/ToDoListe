@@ -1,53 +1,48 @@
-import EditTodoIcon from "./EditTodoIcon";
-import DeleteTodoIcon from "./DeleteTodoIcon";
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { NewContext } from "./NewContext";
 
-export default function TodoItem({todo}) {
-    let {changeHandler,statusHandler} = useContext(NewContext)
-    
-    let [editmode, setEditmode] = useState (false);
-    function closeInput(event) {
-        if (event.key === "Enter") {
-            changeHandler(todo.id, event.target.value);
-            setEditmode(false);
-        }  
-    }
-      
-    
-    
-return (
-  <li className="relative flex items-center justify-between px-2 py-6 border-b">
-    {editmode ? (
-      <input
-        onKeyDown={closeInput}
-        defaultValue={todo.name}
-        type="text"
-        className="w-full px-2 py-3 border rounded outline-none border-grey-600"
-      />
-    ) : (
-      <div className="w-full flex items-center justify-between">
-        <div>
-          <input
-            type="checkbox"
-            checked={todo.status}
-            onChange={() => statusHandler(todo.id)}
-          />
-          <p
-            className={`inline-block mt-1 ml-2 text-gray-600 ${
-              todo.status ? "line-through" : ""
-            }`}
-          >
-            {todo.name}
-          </p>
-        </div>
+function formatDate(timestamp) {
+  return new Date(timestamp).toLocaleDateString("de-DE", {
+    day: "2-digit",
+    month: "2-digit",
+  });
+}
 
-        <div className="flex items-center space-x-2">
-          <EditTodoIcon setEditmode={setEditmode} todo={todo} />
-          <DeleteTodoIcon todo={todo} />
-        </div>
-      </div>
-    )}
-  </li>
-);
+export default function TodoItem({ todo }) {
+  const { setBought, setOnList } = useContext(NewContext);
+  const nameId = `name-${todo.id}`;
+
+  return (
+    <li className="flex items-center px-2 py-1 border-b">
+      <label
+        className={`flex-1 min-w-0 py-3 text-gray-600 break-words ${
+          todo.status ? "line-through" : ""
+        }`}
+      >
+        <input
+          type="checkbox"
+          checked={todo.status}
+          onChange={event => setBought(todo.id, event.target.checked)}
+          className="mr-2"
+        />
+        <span id={nameId}>{todo.name}</span>
+      </label>
+
+      {todo.addedAt !== null && (
+        <span className="ml-2 text-xs text-gray-500">
+          {formatDate(todo.addedAt)}
+        </span>
+      )}
+
+      <button
+        type="button"
+        onClick={() => setOnList(todo.id, false)}
+        aria-label="Von der Liste nehmen"
+        aria-describedby={nameId}
+        className="ml-1 text-2xl leading-none text-gray-500 rounded shrink-0 w-11 h-11 hover:text-red-700"
+      >
+        ×
+      </button>
+    </li>
+  );
 }

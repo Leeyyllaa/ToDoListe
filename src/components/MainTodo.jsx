@@ -1,40 +1,61 @@
-// import { useContext } from "react";
-import TodoList from "./TodoList";
-import { useContext } from "react";
-import { NewContext } from "./NewContext";
+import { useState } from "react";
+import CategoryList from "./CategoryList";
 import FilterButtons from "./FilterButtons";
+import ResetListButton from "./ResetListButton";
+import TodoList from "./TodoList";
+import UndoToast from "./UndoToast";
+
+const VIEWS = [
+  { id: "categories", label: "Kategorien" },
+  { id: "list", label: "Einkaufsliste" },
+];
 
 export default function MainTodo() {
-  const { addTodo, setFilter, filter } = useContext(NewContext);
+  const [view, setView] = useState("categories");
 
   return (
-    <div className="bg-gray-100">
-      <div className="flex items-center justify-center min-h-screen">
+    <div className="bg-gray-100 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
+      <div className="flex items-center justify-center min-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom))]">
         <div className="w-full px-4 py-8 mx-auto shadow lg:w-2/4 bg-white">
           
           <div className="flex items-center mb-6">
             <h1 className="mr-6 text-4xl font-bold text-blue-600">
-              To-Do Project | Leyla Azizi 🚀
+              Einkaufsliste | Leyla Azizi 🚀
             </h1>
           </div>
 
-          {/* Input */}
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="What needs to be done today?"
-              onKeyDown={addTodo}
-              className="w-full px-2 py-3 border rounded outline-none border-grey-600"
-            />
+          {/* View switch */}
+          <div className="flex mb-6 border-b">
+            {VIEWS.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={view === id}
+                onClick={() => setView(id)}
+                className={`flex-1 py-3 font-semibold border-b-2 transition ${
+                  view === id
+                    ? "border-blue-600 text-blue-600"
+                    : "border-transparent text-gray-500 hover:text-blue-500"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
 
-          {/* Filter Buttons */}
-          <FilterButtons />
-
-          {/* Todo List */}
-          <TodoList />
+          {view === "categories" ? (
+            <CategoryList />
+          ) : (
+            <>
+              <FilterButtons />
+              <TodoList />
+              <ResetListButton />
+            </>
+          )}
         </div>
       </div>
+
+      <UndoToast />
     </div>
   );
 }

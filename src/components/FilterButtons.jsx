@@ -14,7 +14,7 @@ export default function FilterButtons() {
             : "bg-gray-200 hover:bg-blue-500 hover:text-white"
         }`}
       >
-        All
+        Alle
       </button>
 
       <button
@@ -25,7 +25,7 @@ export default function FilterButtons() {
             : "bg-gray-200 hover:bg-blue-500 hover:text-white"
         }`}
       >
-        Active
+        Offen
       </button>
 
       <button
@@ -36,7 +36,7 @@ export default function FilterButtons() {
             : "bg-gray-200 hover:bg-blue-500 hover:text-white"
         }`}
       >
-        Completed
+        Erledigt
       </button>
 
     </div>
