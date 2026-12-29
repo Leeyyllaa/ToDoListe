@@ -14,8 +14,8 @@ export default function MainTodo() {
   const [view, setView] = useState("categories");
 
   return (
-    <div className="bg-gray-100">
-      <div className="flex items-center justify-center min-h-screen">
+    <div className="bg-gray-100 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
+      <div className="flex items-center justify-center min-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom))]">
         <div className="w-full px-4 py-8 mx-auto shadow lg:w-2/4 bg-white">
           
           <div className="flex items-center mb-6">

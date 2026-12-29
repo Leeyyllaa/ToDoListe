@@ -16,7 +16,7 @@ export default function CategoryItem({ todo }) {
   }
 
   return (
-    <li className="flex items-center justify-between py-2">
+    <li className="flex items-center justify-between">
       {editmode ? (
         <input
           onKeyDown={closeInput}
@@ -28,7 +28,7 @@ export default function CategoryItem({ todo }) {
         />
       ) : (
         <>
-          <label className="text-gray-600">
+          <label className="flex-1 min-w-0 py-2.5 text-gray-600 break-words">
             <input
               type="checkbox"
               checked={todo.onList}
@@ -38,8 +38,8 @@ export default function CategoryItem({ todo }) {
             {todo.name}
           </label>
 
-          <div className="flex items-center space-x-2">
-            <EditTodoIcon setEditmode={setEditmode} />
+          <div className="flex items-center shrink-0">
+            <EditTodoIcon todo={todo} setEditmode={setEditmode} />
             <DeleteTodoIcon todo={todo} />
           </div>
         </>

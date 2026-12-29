@@ -13,7 +13,13 @@ Client-only shopping list PWA ("Einkaufsliste"), originally a to-do app, so the 
 - `npm run preview`: serve the production build
 - `npm run lint`: ESLint over the whole repo
 
+Dev and preview server serve the app under `/ToDoListe/`, not `/`.
+
 No test framework is set up.
+
+## Deployment
+
+`.github/workflows/deploy.yml` lints, builds and publishes `dist/` to GitHub Pages (https://leeyyllaa.github.io/ToDoListe/) on every push to `main`. The repository setting Pages > Source must be "GitHub Actions". The path is the `base` constant in `vite.config.js`, which the manifest also uses; Vite adds it to root-relative URLs in `index.html` itself.
 
 ## Architecture
 
@@ -35,5 +41,7 @@ No test framework is set up.
 - Starter items from `src/starterItems.js` are added once, skipping names that already exist in any category (case-insensitive). The `localStorage` flag `starterItemsAdded` then keeps deleted ones from returning, so items added to that file later do not reach existing users.
 
 **PWA**: `vite-plugin-pwa` generates the service worker and manifest from `vite.config.js`; `main.jsx` registers it through `virtual:pwa-register` with auto-update. With `devOptions.enabled`, the service worker also runs in development, so stale content in the browser may come from its cache.
+
+**iPhone**: `index.html` holds the Home Screen meta tags. `viewport-fit=cover` lets the page reach the screen edges, so `MainTodo` and `UndoToast` add `env(safe-area-inset-*)` spacing; anything else fixed to an edge needs it too. Text inputs must stay at 16px or more, or Safari zooms in on focus. `pwa-192.png` is also the `apple-touch-icon` and must be opaque, because iOS fills transparency with black.
 
 **Styling**: Tailwind 4 runs through its Vite plugin and is imported in `src/index.css`; there is no `tailwind.config.js`. `src/App.css` is a template leftover that nothing imports.

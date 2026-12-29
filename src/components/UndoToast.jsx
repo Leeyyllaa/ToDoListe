@@ -8,7 +8,7 @@ export default function UndoToast() {
   return (
     <div
       role="status"
-      className="fixed inset-x-0 bottom-4 flex justify-center px-4 pointer-events-none"
+      className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] flex justify-center px-4 pointer-events-none"
     >
       {canUndoReset && (
         <div className="flex items-center py-2 pl-4 pr-2 text-white bg-gray-800 rounded shadow-lg pointer-events-auto">

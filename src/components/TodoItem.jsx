@@ -15,7 +15,7 @@ export default function TodoItem({ todo }) {
   return (
     <li className="flex items-center px-2 py-1 border-b">
       <label
-        className={`flex-1 py-3 text-gray-600 ${
+        className={`flex-1 min-w-0 py-3 text-gray-600 break-words ${
           todo.status ? "line-through" : ""
         }`}
       >
