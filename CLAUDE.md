@@ -12,11 +12,8 @@ Client-only to-do list PWA: React 19 (plain JSX, no TypeScript), Vite 7, Tailwin
 - `npm run build`: production build to `dist/`
 - `npm run preview`: serve the production build
 - `npm run lint`: ESLint over the whole repo
-- `npx eslint src`: lint only the source
 
 No test framework is set up.
-
-`npm run lint` also scans the generated `dev-dist/` folder, because `eslint.config.js` ignores only `dist`. Most of its errors come from there, so use `npx eslint src` to judge your changes. `src` itself has 4 existing errors: unused variables in `EditTodoIcon.jsx` and `MainTodo.jsx`, and `react-refresh/only-export-components` in `NewContext.jsx`.
 
 ## Architecture
 

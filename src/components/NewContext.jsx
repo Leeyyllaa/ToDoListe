@@ -1,6 +1,7 @@
 import { createContext, useState, useEffect } from "react";
 import { v4 as uuidv4 } from "uuid";
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const NewContext = createContext();
 
 export function AppDataProvider({ children }) {

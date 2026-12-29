@@ -5,7 +5,7 @@ import { NewContext } from "./NewContext";
 import FilterButtons from "./FilterButtons";
 
 export default function MainTodo() {
-  const { addTodo, setFilter, filter } = useContext(NewContext);
+  const { addTodo } = useContext(NewContext);
 
   return (
     <div className="bg-gray-100">

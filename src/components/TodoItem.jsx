@@ -43,7 +43,7 @@ return (
         </div>
 
         <div className="flex items-center space-x-2">
-          <EditTodoIcon setEditmode={setEditmode} todo={todo} />
+          <EditTodoIcon setEditmode={setEditmode} />
           <DeleteTodoIcon todo={todo} />
         </div>
       </div>
