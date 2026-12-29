@@ -16,20 +16,14 @@ export function AppDataProvider({ children }) {
     localStorage.setItem("todos", JSON.stringify(todos));
   }, [todos]);
 
-  function addTodo(event) {
-    if (event.key !== "Enter") return;
-
-    const value = event.target.value.trim();
-    if (!value) return;
-
+  function addTodo(name) {
     const newTodo = {
       id: uuidv4(),
-      name: value,
+      name,
       status: false,
     };
 
     setTodos(prev => [...prev, newTodo]);
-    event.target.value = "";
   }
 
   function statusHandler(id) {

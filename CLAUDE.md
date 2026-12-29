@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Client-only to-do list PWA: React 19 (plain JSX, no TypeScript), Vite 7, Tailwind CSS 4. There is no backend. `README.md` is the unmodified Vite template and says nothing about this project.
+Client-only shopping list PWA ("Einkaufsliste"), originally a to-do app, so the code still uses `todo` names. All visible text is German; identifiers are English. Stack: React 19 (plain JSX, no TypeScript), Vite 7, Tailwind CSS 4. There is no backend. `README.md` is the unmodified Vite template and says nothing about this project.
 
 ## Commands
 
@@ -21,8 +21,8 @@ No test framework is set up.
 
 - A todo is `{ id, name, status }`: `id` is a UUID, `name` the text, and `status` a boolean where `true` means completed.
 - The context's `todos` is the list **already filtered** by `filter` (`"all" | "active" | "completed"`). The full list is private to the provider, so anything that needs all todos (such as counts) must be exposed from there.
-- `addTodo` is a `keydown` handler, not a function that takes text: it acts on Enter, reads `event.target.value` and clears the uncontrolled input.
-- Todos are saved to `localStorage` under the key `todos` on every change and loaded without validation or migration, so changing the todo shape must account for data already stored. The filter is not saved.
+- `addTodo(name)` stores the text as given. Trimming, ignoring empty input and clearing the uncontrolled input happen in the form's `onSubmit` handler in `MainTodo.jsx`.
+- Todos are saved to `localStorage` under the key `todos` on every change (keep this key, or existing users lose their entries) and loaded without validation or migration, so changing the todo shape must account for data already stored. The filter is not saved.
 
 **PWA**: `vite-plugin-pwa` generates the service worker and manifest from `vite.config.js`; `main.jsx` registers it through `virtual:pwa-register` with auto-update. With `devOptions.enabled`, the service worker also runs in development, so stale content in the browser may come from its cache.
 

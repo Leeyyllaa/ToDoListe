@@ -17,8 +17,9 @@ export default defineConfig({
     globPatterns: ['**/*.{js,css,html,ico,png,svg}']
   },
   manifest: {
-    name: 'To Do List',
-    short_name: 'Todo',
+    name: 'Einkaufsliste',
+    short_name: 'Einkaufsliste',
+    lang: 'de',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',
