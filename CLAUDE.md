@@ -42,6 +42,6 @@ No test framework is set up.
 
 **PWA**: `vite-plugin-pwa` generates the service worker and manifest from `vite.config.js`; `main.jsx` registers it through `virtual:pwa-register` with auto-update. With `devOptions.enabled`, the service worker also runs in development, so stale content in the browser may come from its cache.
 
-**iPhone**: `index.html` holds the Home Screen meta tags. `viewport-fit=cover` lets the page reach the screen edges, so `MainTodo` and `UndoToast` add `env(safe-area-inset-*)` spacing; anything else fixed to an edge needs it too. Text inputs must stay at 16px or more, or Safari zooms in on focus. `pwa-192.png` is also the `apple-touch-icon` and must be opaque, because iOS fills transparency with black.
+**iPhone**: `index.html` holds the Home Screen meta tags. `viewport-fit=cover` lets the page reach the screen edges, so `MainTodo` and `UndoToast` add `env(safe-area-inset-*)` spacing; anything else fixed to an edge needs it too. Text inputs must stay at 16px or more, or Safari zooms in on focus. `einkaufswagen-192.png` is also the `apple-touch-icon` and must be opaque, because iOS fills transparency with black. When the icon image changes, rename the files too: iOS keeps showing the cached image for a known URL.
 
 **Styling**: Tailwind 4 runs through its Vite plugin and is imported in `src/index.css`; there is no `tailwind.config.js`. `src/App.css` is a template leftover that nothing imports.
