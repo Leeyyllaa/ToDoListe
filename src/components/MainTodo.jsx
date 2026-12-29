@@ -1,22 +1,15 @@
-// import { useContext } from "react";
-import TodoList from "./TodoList";
-import { useContext } from "react";
-import { NewContext } from "./NewContext";
+import { useState } from "react";
+import CategoryList from "./CategoryList";
 import FilterButtons from "./FilterButtons";
+import TodoList from "./TodoList";
+
+const VIEWS = [
+  { id: "categories", label: "Kategorien" },
+  { id: "list", label: "Einkaufsliste" },
+];
 
 export default function MainTodo() {
-  const { addTodo } = useContext(NewContext);
-
-  function submitHandler(event) {
-    event.preventDefault();
-
-    const input = event.currentTarget.elements.name;
-    const name = input.value.trim();
-    if (!name) return;
-
-    addTodo(name);
-    input.value = "";
-  }
+  const [view, setView] = useState("categories");
 
   return (
     <div className="bg-gray-100">
@@ -29,28 +22,33 @@ export default function MainTodo() {
             </h1>
           </div>
 
-          {/* Input */}
-          <form onSubmit={submitHandler} className="flex space-x-2">
-            <input
-              type="text"
-              name="name"
-              placeholder="Was möchtest du einkaufen?"
-              autoComplete="off"
-              className="w-full px-2 py-3 border rounded outline-none border-grey-600"
-            />
-            <button
-              type="submit"
-              className="px-4 py-3 text-white transition bg-blue-600 rounded hover:bg-blue-500"
-            >
-              Hinzufügen
-            </button>
-          </form>
+          {/* View switch */}
+          <div className="flex mb-6 border-b">
+            {VIEWS.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={view === id}
+                onClick={() => setView(id)}
+                className={`flex-1 py-3 font-semibold border-b-2 transition ${
+                  view === id
+                    ? "border-blue-600 text-blue-600"
+                    : "border-transparent text-gray-500 hover:text-blue-500"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
 
-          {/* Filter Buttons */}
-          <FilterButtons />
-
-          {/* Todo List */}
-          <TodoList />
+          {view === "categories" ? (
+            <CategoryList />
+          ) : (
+            <>
+              <FilterButtons />
+              <TodoList />
+            </>
+          )}
         </div>
       </div>
     </div>

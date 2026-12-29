@@ -17,12 +17,20 @@ No test framework is set up.
 
 ## Architecture
 
-**State** lives in `src/components/NewContext.jsx`, which exports both the context (`NewContext`) and its provider (`AppDataProvider`, mounted in `App.jsx`). Components read state and handlers with `useContext(NewContext)`; only a todo's own edit mode is local, in `TodoItem`.
+**State** lives in `src/components/NewContext.jsx`, which exports both the context (`NewContext`) and its provider (`AppDataProvider`, mounted in `App.jsx`). Components read state and handlers with `useContext(NewContext)`. Only UI state is local: the current view (`MainTodo`), open categories (`CategorySection`) and edit mode (`CategoryItem`).
 
-- A todo is `{ id, name, status }`: `id` is a UUID, `name` the text, and `status` a boolean where `true` means completed.
-- The context's `todos` is the list **already filtered** by `filter` (`"all" | "active" | "completed"`). The full list is private to the provider, so anything that needs all todos (such as counts) must be exposed from there.
-- `addTodo(name)` stores the text as given. Trimming, ignoring empty input and clearing the uncontrolled input happen in the form's `onSubmit` handler in `MainTodo.jsx`.
-- Todos are saved to `localStorage` under the key `todos` on every change (keep this key, or existing users lose their entries) and loaded without validation or migration, so changing the todo shape must account for data already stored. The filter is not saved.
+**Views**: `MainTodo` switches between two views of the same items, where a checkbox means different things:
+
+- "Kategorien" (`CategoryList` > `CategorySection` > `CategoryItem`) shows every item. Checked means it is on the shopping list (`onList`). Adding, editing and permanent deletion happen only here.
+- "Einkaufsliste" (`FilterButtons`, `TodoList` > `TodoItem`) shows only items with `onList`. Checked means bought (`status`).
+
+**Data**: an item is `{ id, name, category, onList, status, addedAt }`.
+
+- `category` is an id from `src/categories.js`. The ids are stored, so rename only the labels.
+- `addedAt` is when the item last came onto the list, in milliseconds, or `null` for entries that predate the field. Nothing displays or sorts by it yet.
+- `setOnList` always resets `status` to `false`; putting an item on the list also updates `addedAt`.
+- The context provides `todos` (all items) and `listTodos` (on the list and matching `filter`: `"all" | "active" | "completed"`).
+- Items are saved to `localStorage` under the key `todos` on every change (keep this key, or existing users lose their entries). `migrateTodo` upgrades older entries on load, so extend it when the item shape changes. View and filter are not saved.
 
 **PWA**: `vite-plugin-pwa` generates the service worker and manifest from `vite.config.js`; `main.jsx` registers it through `virtual:pwa-register` with auto-update. With `devOptions.enabled`, the service worker also runs in development, so stale content in the browser may come from its cache.
 
